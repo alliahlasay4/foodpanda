@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lasay_Food Panda</title>
+  <style>
+    :root {
+      --primary-pink: #d70f64;
+      --darker-pink: #b90c52;
+      --light-gray-bg: #f8f8f8;
+      --medium-gray-border: #e0e0e0;
+      --text-color: #333;
+      --subtle-shadow: rgba(0, 0, 0, 0.08);
+      --lighter-shadow: rgba(0, 0, 0, 0.04);
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--light-gray-bg);
+      margin: 0;
+      padding: 30px;
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+      background: var(--primary-pink);
+      color: white;
+      border-radius: 12px 12px 0 0;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px var(--subtle-shadow);
+    }
+
+    .header-logo {
+      width: 150px;
+      height: auto;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 1fr 2.5fr 1.2fr;
+      gap: 30px;
+    }
+
+    .store-payment-selector,
+    .menu-container,
+    .receipt {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px var(--subtle-shadow);
+    }
+
+    .store-payment-selector {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 300px;
+    }
+
+    .store-payment-selector h2 {
+      margin-top: 0;
+      color: var(--primary-pink);
+      font-size: 1.4em;
+    }
+
+    .menu-container h2 {
+      margin-top: 0;
+      color: var(--primary-pink);
+      font-size: 1.8em;
+    }
+
+    #store-logo {
+      display: block;
+      max-width: 180px;
+      height: auto;
+      margin: 0 auto 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    select,
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid var(--medium-gray-border);
+      border-radius: 6px;
+      font-size: 1em;
+    }
+
+    #menu-items {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .menu-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      background: #fff;
+      border: 1px solid var(--medium-gray-border);
+      border-radius: 10px;
+      box-shadow: 0 3px 8px var(--lighter-shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px var(--subtle-shadow);
+    }
+
+    .menu-item img {
+      width: 160px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .menu-item label {
+      margin: 5px 0 15px;
+      font-weight: bold;
+      font-size: 1.2em;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .quantity-controls button {
+      background: var(--primary-pink);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.6em;
+      line-height: 1;
+    }
+
+    .quantity-controls button:hover:enabled {
+      background: var(--darker-pink);
+    }
+
+    .quantity-controls input[type="number"] {
+      width: 70px;
+      text-align: center;
+      margin: 0 10px;
+      border: 1px solid var(--medium-gray-border);
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 1.2em;
+    }
+
+    .menu-buttons-container {
+      text-align: center;
+      margin-top: 30px;
+      grid-column: 1 / -1;
+    }
+
+    button {
+      background: var(--primary-pink);
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 0 10px;
+      font-size: 1.1em;
+      font-weight: bold;
+    }
+
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    .receipt {
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .receipt h3 {
+      text-align: center;
+      border-bottom: 1px solid var(--medium-gray-border);
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+      font-size: 1.8em;
+      color: var(--primary-pink);
+    }
+
+    .receipt ul {
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .receipt li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dotted #eee;
+      padding: 5px 0;
+    }
+
+    .receipt li img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-right: 12px;
+    }
+
+    .receipt hr {
+      margin: 20px 0;
+      border: none;
+      border-top: 2px dashed var(--medium-gray-border);
+    }
+
+    .receipt p,
+    .receipt h4 {
+      text-align: right;
+      margin: 8px 0;
+    }
+
+    .receipt p strong {
+      color: var(--primary-pink);
+    }
+
+    .receipt h4 {
+      font-size: 1.5em;
+      color: var(--primary-pink);
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      .receipt,
+      .receipt * {
+        visibility: visible;
+      }
+      .receipt {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        right: 20px;
+        box-shadow: none;
+        border: 1px solid #ccc;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="foodpandaalogo.png" class="header-logo" alt="Food Panda Logo">
+  </header>
+
+  <main>
+    <section class="store-payment-selector">
+      <div>
+        <h2>Select Store</h2>
+        <label for="store">Store:</label>
+        <select id="store" onchange="renderMenu()">
+          <option value="Jollibee">🍗 Jollibee</option>
+          <option value="McDonald's">🍔 McDonald's</option>
+          <option value="Bonchon">🍣 Bonchon</option>
+        </select>
+      </div>
+      <div>
+        <h2>Mode of Payment</h2>
+        <label for="payment-mode">Choose Payment:</label>
+        <select id="payment-mode">
+          <option value="GCash">📱 GCash</option>
+          <option value="Cash on Delivery">💵 Cash on Delivery</option>
+          <option value="Credit/Debit Card">💳 Credit/Debit Card</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="menu-container">
+      <h2>Menu</h2>
+      <img id="store-logo" src="" alt="Store Logo">
+      <div id="menu-items"></div>
+      <div class="menu-buttons-container">
+        <button id="generateBtn" onclick="generateReceipt()" disabled>Generate Receipt</button>
+        <button id="printBtn" onclick="printReceipt()" disabled>Print Receipt</button>
+      </div>
+    </section>
+
+    <section class="receipt" id="receipt">
+      <h3>Receipt</h3>
+      <p>Select a store, fill your order, and click Generate Receipt!</p>
+    </section>
+  </main>
+
+<script>
+  const menuData = {
+    "Jollibee": [
+      { name: "1 pc Chicken Joy", price: 80, image: "1pcchickenjlb.png" },
+      { name: "2 pc Chicken Joy", price: 180, image: "2pcchickenjlb.png" },
+      { name: "Yumburger", price: 49, image: "yumburger.png" },
+      { name: "Cheesy Yumburger", price: 65, image: "cheesyyumburger.png" },
+      { name: "Chocolate Sundae", price: 40, image: "sundae.png" }
+    ],
+    "McDonald's": [
+      { name: "1 pc Chicken Mcdo with Rice", price: 99, image: "1pcchickenmcdo.png" },
+      { name: "2 pc Chicken Mcdo with Rice", price: 199, image: "2pcchickenmcdo.png" },
+      { name: "BigMac", price: 119, image: "bigmac.png" },
+      { name: "Burger Mcdo", price: 65, image: "burgermcdo.png" },
+      { name: "Coke Float", price: 59, image: "cokefloat.png" }
+    ],
+    "Bonchon": [
+      { name: "1 pc Korean Fried Chicken with Rice", price: 79, image: "1pckoreanfc.png" },
+      { name: "2 pc Korean Fried Chicken with Rice", price: 169, image: "2pckoreanfc.png" },
+      { name: "Beef Bulgogi Korean Rice Bowl", price: 189, image: "beefbulgogi.png" },
+      { name: "Beef Yangnyeom", price: 179, image: "beefyangnyeom.png" },
+      { name: "Choco Bingsu", price: 65, image: "chocobingsu.png" }
+    ]
+  };
+
+  const storeLogos = {
+    "Jollibee": "jollibee.png",
+    "McDonald's": "mcdo.png",
+    "Bonchon": "bonchon.png"
+  };
+
+  let receiptGenerated = false;
+
+  function renderMenu() {
+    const store = document.getElementById('store').value;
+    document.getElementById('store-logo').src = storeLogos[store];
+    const menuContainer = document.getElementById('menu-items');
+    const generateBtn = document.getElementById('generateBtn');
+    const printBtn = document.getElementById('printBtn');
+
+    menuContainer.innerHTML = '';
+
+    const fragment = document.createDocumentFragment();
+
+    menuData[store].forEach((item, index) => {
+      const div = document.createElement('div');
+      div.className = 'menu-item';
+      div.innerHTML = `
+        <img src="${item.image}" alt="${item.name}">
+        <div>
+          <label>${item.name} (₱${item.price.toFixed(2)})</label>
+          <div class="quantity-controls">
+            <button onclick="changeQuantity(${index}, -1)">-</button>
+            <input type="number" id="item-${index}" value="0" min="0" oninput="validateQuantity(${index})">
+            <button onclick="changeQuantity(${index}, 1)">+</button>
+          </div>
+        </div>
+      `;
+      fragment.appendChild(div);
+    });
+
+    menuContainer.appendChild(fragment);
+
+    generateBtn.disabled = true;
+    printBtn.disabled = true;
+    receiptGenerated = false;
+
+    document.getElementById('receipt').innerHTML = `
+      <h3>Receipt</h3>
+      <p>Select a store, fill your order, and click Generate Receipt!</p>
+    `;
+  }
+
+  function changeQuantity(index, delta) {
+    const quantityInput = document.getElementById(`item-${index}`);
+    let currentQty = parseInt(quantityInput.value) || 0;
+    currentQty += delta;
+    if (currentQty < 0) {
+      currentQty = 0;
+    }
+    quantityInput.value = currentQty;
+    receiptGenerated = false;
+    checkQuantities();
+  }
+
+  function validateQuantity(index) {
+    const quantityInput = document.getElementById(`item-${index}`);
+    let value = quantityInput.value.trim();
+
+    if (value === '') {
+      receiptGenerated = false;
+      checkQuantities();
+      return;
+    }
+
+    let currentQty = parseInt(value);
+
+    if (isNaN(currentQty) || currentQty < 0) {
+      quantityInput.value = 0;
+    } else {
+      quantityInput.value = currentQty;
+    }
+    receiptGenerated = false;
+    checkQuantities();
+  }
+
+  function checkQuantities() {
+    const store = document.getElementById('store').value;
+    const items = menuData[store];
+    let hasQuantity = false;
+
+    items.forEach((item, index) => {
+      const qty = parseInt(document.getElementById(`item-${index}`).value) || 0;
+      if (qty > 0) {
+        hasQuantity = true;
+      }
+    });
+
+    document.getElementById('generateBtn').disabled = !hasQuantity;
+    document.getElementById('printBtn').disabled = !hasQuantity || !receiptGenerated;
+  }
+
+  function generateReceipt() {
+    if (document.getElementById('generateBtn').disabled) {
+      alert("Please input the quantity of your order first before generating the receipt.");
+      return;
+    }
+
+    const store = document.getElementById('store').value;
+    const paymentMode = document.getElementById('payment-mode').value;
+    const items = menuData[store];
+    let subtotal = 0;
+    let receiptHTML = `<h3>Receipt</h3>`;
+    const now = new Date();
+    const dateTime = now.toLocaleString('en-PH', {
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric',
+      second: 'numeric',
+      hour12: true
+    });
+
+    receiptHTML += `<p><strong>Store:</strong> ${store}</p>`;
+    receiptHTML += `<p><strong>Date/Time:</strong> ${dateTime}</p>`;
+    receiptHTML += `<hr>`;
+    receiptHTML += `<ul>`;
+
+    items.forEach((item, index) => {
+      const qty = parseInt(document.getElementById(`item-${index}`).value) || 0;
+      if (qty > 0) {
+        const itemTotal = qty * item.price;
+        subtotal += itemTotal;
+        receiptHTML += `
+          <li>
+            <div style="display:flex; align-items:center;">
+              <img src="${item.image}" alt="${item.name}">
+              <span>${item.name} x ${qty}</span>
+            </div>
+            <span>₱${itemTotal.toFixed(2)}</span>
+          </li>
+        `;
+      }
+    });
+
+    receiptHTML += `</ul>`;
+    const vat = subtotal * 0.12;
+    const total = subtotal + vat;
+
+    receiptHTML += `<hr>`;
+    receiptHTML += `<p>Subtotal: ₱${subtotal.toFixed(2)}</p>`;
+    receiptHTML += `<p>VAT (12%): ₱${vat.toFixed(2)}</p>`;
+    receiptHTML += `<h4>Total: ₱${total.toFixed(2)}</h4>`;
+    receiptHTML += `<p><strong>Payment Method:</strong> ${paymentMode}</p>`;
+
+    document.getElementById('receipt').innerHTML = receiptHTML;
+
+    receiptGenerated = true;
+    checkQuantities();
+  }
+
+  function printReceipt() {
+    if (document.getElementById('printBtn').disabled) {
+      alert("Please generate the receipt first before printing.");
+      return;
+    }
+    window.print();
+  }
+
+  window.onload = renderMenu;
+</script>
+
+</body>
+</html>
